@@ -1,0 +1,27 @@
+*.py[cod]
+__pycache__/
+*.so
+.Python
+env/
+venv/
+bin/
+lib/
+develop-eggs/
+dist/
+eggs/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+.DS_Store
+db.sqlite3
+media/
+majorp/majorp/settings.py  # If you want to keep settings secret, but for now I'll just keep it simple
+.env
+.agent/
+temp/
+uploads/
+*.zip

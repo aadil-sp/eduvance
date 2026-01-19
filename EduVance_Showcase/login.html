@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MESCET EduVance - Login</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0c0c;
+            color: white;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 16px;
+        }
+
+        .login-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .login-box p.subtitle {
+            font-size: 0.9rem;
+            color: #888;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: #222;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            background: transparent;
+            color: #666;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .role-btn.active {
+            background: #333;
+            color: white;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        .input-box h4 {
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 45px;
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 0 15px;
+            color: white;
+            outline: none;
+        }
+
+        .btn-login {
+            width: 100%;
+            height: 45px;
+            background: #0D5FF9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 11px;
+            color: #444;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-box">
+            <h3>Portal Login</h3>
+            <p class="subtitle">Draft Version - Presentation Only</p>
+
+            <div class="role-selector">
+                <button class="role-btn active" onclick="setRole('student')">Student</button>
+                <button class="role-btn" onclick="setRole('teacher')">Teacher</button>
+                <button class="role-btn" onclick="setRole('admin')">Admin</button>
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="input-box">
+                    <h4>Username</h4>
+                    <input type="text" placeholder="Enter username" required>
+                </div>
+                <div class="input-box">
+                    <h4>Password</h4>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-login" id="loginBtn">Login as Student</button>
+            </form>
+
+            <p class="copyright">Copyright © Nandana Anil. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        let currentRole = 'student';
+
+        function setRole(role) {
+            currentRole = role;
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText.toLowerCase() === role) btn.classList.add('active');
+            });
+            document.getElementById('loginBtn').innerText = `Login as ${role.charAt(0).toUpperCase() + role.slice(1)}`;
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            btn.innerText = 'Redirecting...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                if (currentRole === 'teacher') {
+                    window.location.href = 'teacher_dashboard.html';
+                } else if (currentRole === 'student') {
+                    window.location.href = 'student_dashboard.html';
+                } else if (currentRole === 'admin') {
+                    window.location.href = 'admin_dashboard.html';
+                }
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>

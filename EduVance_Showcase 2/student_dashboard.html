@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EduVance</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Student Navigation -->
+    <header id="navigation" class="header-2">
+        <div class="container nav-container">
+            <div class="site-logo">
+                <img src="assets/logotwo.svg" alt="EduVance"
+                    onerror="this.src='https://via.placeholder.com/150x45?text=EduVance'">
+            </div>
+
+            <nav id="main-menu">
+                <ul>
+                    <li class="menu-item-has-children">
+                        <a href="#">Choose Subjects</a>
+                        <ul class="sub-menu">
+                            <li><a href="#">View Subjects</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-item-has-children">
+                        <a href="#">Upload</a>
+                        <ul class="sub-menu">
+                            <li><a href="#">View Essays</a></li>
+                            <li><a href="#">View OMR</a></li>
+                            <li><a href="#">View Answer</a></li>
+                            <li><a href="#">View Assignment</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Attendance</a></li>
+                    <li class="menu-item-has-children">
+                        <a href="#">Complaint</a>
+                        <ul class="sub-menu">
+                            <li><a href="#">View Complaints</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Profile</a></li>
+                    <li><a href="login.html" class="bt bg_btn">Log Out</a></li>
+                    <li>
+                        <div class="cart-icon" style="position: relative; cursor: pointer; margin-left: 20px;">
+                            <i class="fas fa-bell" style="font-size: 20px; color: #333;"></i>
+                            <span
+                                style="position: absolute; top: -5px; right: -8px; background: #FF4949; color: #fff; width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px;">3</span>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Student Banner -->
+    <section class="home-banner" style="height: 400px;">
+        <div class="container">
+            <div class="banner-content">
+                <h1 class="title">My <span>Academic</span> Portal</h1>
+                <p>Track your attendance, view AI grading results, and manage your course submissions.</p>
+            </div>
+        </div>
+        <div class="banner_img">
+            <img src="https://edumon-html.netlify.app/assets/img/banner-2.png" alt="Banner Image" style="width: 350px;">
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <main class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <span>Recent Progress</span>
+                <h2>Performance Overview</h2>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Attendance Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Attendance Status</h3>
+                        <i class="fas fa-calendar-check text-primary"></i>
+                    </div>
+                    <div
+                        style="height: 150px; display: flex; align-items: center; justify-content: center; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px;">
+                        <span style="font-size: 40px; font-weight: 800; color: #0D5FF9;">88.5%</span>
+                    </div>
+                    <p style="text-align: center; color: #666; font-size: 14px;">You have maintained good attendance
+                        this semester.</p>
+                </div>
+
+                <!-- Grades Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>AI Grade Summary</h3>
+                        <i class="fas fa-chart-line text-primary"></i>
+                    </div>
+                    <div class="stats-flex" style="flex-wrap: wrap; margin-bottom: 20px;">
+                        <div class="stat-item">
+                            <span class="value">A+</span>
+                            <span class="label">OMR Quiz</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="value">B</span>
+                            <span class="label">Essay</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="value">A</span>
+                            <span class="label">Internal</span>
+                        </div>
+                    </div>
+                    <button class="bt bg_btn" style="width: 100%;">View Detailed Report</button>
+                </div>
+
+                <!-- Notifications Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Notifications</h3>
+                        <i class="fas fa-envelope text-primary"></i>
+                    </div>
+                    <div style="font-size: 14px;">
+                        <div
+                            style="padding: 10px; background: rgba(13, 95, 241, 0.05); border-radius: 8px; margin-bottom: 10px;">
+                            <strong>Grade Published:</strong> Your "Ethical Hacking" essay has been graded.
+                        </div>
+                        <div
+                            style="padding: 10px; background: rgba(13, 95, 241, 0.05); border-radius: 8px; margin-bottom: 10px;">
+                            <strong>Attendance Alert:</strong> You were marked absent in Today's 2nd hour.
+                        </div>
+                        <div style="padding: 10px; background: rgba(13, 95, 241, 0.05); border-radius: 8px;">
+                            <strong>New Assignment:</strong> AI Foundations - due in 3 days.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject List Mockup -->
+            <div class="section-title" style="margin-top: 80px;">
+                <span>Academic Details</span>
+                <h2>Course Enrollment</h2>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="single-category">
+                    <h4>Web Technology</h4>
+                    <span class="designation">Primary Subject</span>
+                </div>
+                <div class="single-category">
+                    <h4>Artificial Intelligence</h4>
+                    <span class="designation">Elective</span>
+                </div>
+                <div class="single-category">
+                    <h4>Cyber Security</h4>
+                    <span class="designation">Core Subject</span>
+                </div>
+                <div class="single-category">
+                    <h4>Database Management</h4>
+                    <span class="designation">Core Subject</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Copyright © EduVance Student Portal. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

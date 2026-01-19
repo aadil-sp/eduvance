@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Expert Faculties - EduVance</title>
+    <link rel="icon" href="{% static 'admin/assets/images/favicon-32x32.png' %}" type="image/png" />
+    <link href="{% static 'admin/assets/plugins/simplebar/css/simplebar.css' %}" rel="stylesheet" />
+    <link href="{% static 'admin/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css' %}" rel="stylesheet" />
+    <link href="{% static 'admin/assets/plugins/metismenu/css/metisMenu.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'admin/assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/assets/css/bootstrap-extended.css' %}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="{% static 'admin/assets/css/app.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/assets/css/icons.css' %}" rel="stylesheet">
+</head>
+
+<body class="bg-theme bg-theme2">
+    <div class="wrapper">
+        <div class="sidebar-wrapper" data-simplebar="true">
+            <div class="sidebar-header">
+                <div><img src="{% static 'admin/assets/images/logo-icon.png' %}" class="logo-icon" alt="logo icon">
+                </div>
+                <div>
+                    <h4 class="logo-text">EduVance</h4>
+                </div>
+            </div>
+            <ul class="metismenu" id="menu">
+                <li><a href="{% url 'admin' %}">
+                        <div class="parent-icon"><i class='bx bx-home-circle'></i></div>
+                        <div class="menu-title">Dashboard</div>
+                    </a></li>
+                <li><a href="{% url 'adminsubjects' %}">
+                        <div class="parent-icon"><i class='bx bx-book'></i></div>
+                        <div class="menu-title">Add Subjects</div>
+                    </a></li>
+                <li><a href="{% url 'admindepartment' %}">
+                        <div class="parent-icon"><i class='bx bx-grid-alt'></i></div>
+                        <div class="menu-title">Department Subjects</div>
+                    </a></li>
+                <li><a href="{% url 'manage_faculties' %}">
+                        <div class="parent-icon"><i class='bx bx-group'></i></div>
+                        <div class="menu-title">Expert Faculties</div>
+                    </a></li>
+            </ul>
+        </div>
+
+        <div class="page-wrapper">
+            <div class="page-content">
+                <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                    <div class="breadcrumb-title pe-3">Expert Faculties</div>
+                    <div class="ps-3">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0 p-0">
+                                <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">Manage Faculties</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="ms-auto">
+                        <a href="{% url 'add_faculty' %}" class="btn btn-light px-5"><i class="bx bx-plus me-1"></i>Add
+                            New Faculty</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Photo</th>
+                                        <th>Name</th>
+                                        <th>Designation</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for faculty in faculties %}
+                                    <tr>
+                                        <td>
+                                            {% if faculty.photo %}
+                                            <img src="{{ faculty.photo.url }}" alt="{{ faculty.name }}"
+                                                style="width: 50px; height: 60px; object-fit: cover; border-radius: 5px;">
+                                            {% else %}
+                                            <img src="{% static 'admin/assets/images/rev-img.png' %}" alt="Placeholder"
+                                                style="width: 50px; height: 60px; object-fit: cover; border-radius: 5px;">
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ faculty.name }}</td>
+                                        <td>{{ faculty.designation }}</td>
+                                        <td>
+                                            <a href="{% url 'edit_faculty' faculty.id %}"
+                                                class="btn btn-sm btn-info text-white"><i class="bx bx-edit"></i>
+                                                Edit</a>
+                                            <a href="{% url 'delete_faculty' faculty.id %}"
+                                                class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Are you sure?')"><i class="bx bx-trash"></i>
+                                                Delete</a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="4" class="text-center">No faculties found.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="overlay toggle-icon"></div>
+        <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
+    </div>
+    <script src="{% static 'admin/assets/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'admin/assets/js/jquery.min.js' %}"></script>
+    <script src="{% static 'admin/assets/plugins/simplebar/js/simplebar.min.js' %}"></script>
+    <script src="{% static 'admin/assets/plugins/metismenu/js/metisMenu.min.js' %}"></script>
+    <script src="{% static 'admin/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js' %}"></script>
+    <script src="{% static 'admin/assets/js/app.js' %}"></script>
+</body>
+
+</html>

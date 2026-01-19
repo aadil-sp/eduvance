@@ -29,8 +29,6 @@ urlpatterns=[
     path('removeanswer/<int:id>', views.removeanswer, name='removeanswer'),
     path('viewanswert', views.viewanswert, name='viewanswert'),
     path('removeanswert/<int:id>', views.removeanswert, name='removeanswert'),
-    path('teachersview', views.teachersview, name='teachersview'),
-    path('search_teacher', views.search_teacher, name='search_teacher'),
     path('removeessayt/<int:id>', views.removeessayt, name='removeessayt'),
     path('uploadomr/<int:id>', views.uploadomr, name='uploadomr'),
     path('uploadtechs/<int:id>', views.uploadtechs, name='uploadtechs'),
@@ -83,6 +81,12 @@ urlpatterns=[
     path('admindepartment', views.admindepartment, name='admindepartment'),
     path('evaluate_answers/<int:answer_id>/', views.evaluate_answers, name='evaluate_answers'),
     path('save_essay_marks/<int:essay_id>/', views.save_essay_marks, name='save_essay_marks'),
+    path('edit_department_subject/<int:id>/', views.edit_department_subject, name='edit_department_subject'),
+    path('delete_department_subject/<int:id>/', views.delete_department_subject, name='delete_department_subject'),
+    path('manage_faculties/', views.manage_faculties, name='manage_faculties'),
+    path('add_faculty/', views.add_faculty, name='add_faculty'),
+    path('edit_faculty/<int:id>/', views.edit_faculty, name='edit_faculty'),
+    path('delete_faculty/<int:id>/', views.delete_faculty, name='delete_faculty'),
     # urls.py
     path('upload_assignment_mark/<int:id>/upload-mark/', views.upload_assignment_mark, name='upload_assignment_mark'),
     

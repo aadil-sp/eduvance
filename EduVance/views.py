@@ -19,16 +19,54 @@ import fitz
 NVIDIA_API_KEY = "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"
 CHOICES = ['A', 'B', 'C', 'D']
 def main(request):
-    return render(request, 'main.html')
+    faculties = ExpertFaculty.objects.all()[:6]
+    user_count = Studentreg.objects.all().count()
+    return render(request, 'main.html', {'faculties': faculties, 'user_count': user_count})
 def admin(request):
     user_count = Studentreg.objects.all().count()
     t_count = teacherreg.objects.all().count()
     return render(request, 'admin.html',{'user_count': user_count,'t_count':t_count})
 def user(request):
-    results =exam.objects.all()
-    return render(request, 'user.html',{'data':results})
+    results = exam.objects.all()
+    faculties = ExpertFaculty.objects.all()[:6]
+    return render(request, 'user.html', {'data': results, 'faculties': faculties})
 def tuser(request):
-    return render(request, 'tuser.html')
+    faculties = ExpertFaculty.objects.all()[:6]
+    return render(request, 'tuser.html', {'faculties': faculties})
+
+def manage_faculties(request):
+    faculties = ExpertFaculty.objects.all()
+    return render(request, 'manage_faculties.html', {'faculties': faculties})
+
+def add_faculty(request):
+    if request.method == 'POST':
+        form = ExpertFacultyForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Faculty added successfully.")
+            return redirect('manage_faculties')
+    else:
+        form = ExpertFacultyForm()
+    return render(request, 'add_faculty.html', {'form': form})
+
+def edit_faculty(request, id):
+    faculty = get_object_or_404(ExpertFaculty, id=id)
+    if request.method == 'POST':
+        form = ExpertFacultyForm(request.POST, request.FILES, instance=faculty)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Faculty updated successfully.")
+            return redirect('manage_faculties')
+    else:
+        form = ExpertFacultyForm(instance=faculty)
+    return render(request, 'edit_faculty.html', {'form': form, 'faculty': faculty})
+
+def delete_faculty(request, id):
+    faculty = get_object_or_404(ExpertFaculty, id=id)
+    faculty.delete()
+    messages.success(request, "Faculty deleted successfully.")
+    return redirect('manage_faculties')
+
 def studentreg(request):
     if request.method == 'POST':
         form=studentform(request.POST,request.FILES)
@@ -107,7 +145,7 @@ def login(request):
             email = form.cleaned_data['email']
             password = form.cleaned_data['password']
             try:
-                user = Login.objects.get(email=email)
+                user = Login.objects.get(email__iexact=email)
                 if user.password == password:
                     # Only check status for students and teachers
                     if user.usertype in [1, 2]:
@@ -131,7 +169,7 @@ def login(request):
                 else:
                     messages.error(request, 'Invalid password')
             except Login.DoesNotExist:
-                messages.error(request, 'User does not exist')
+                messages.error(request, 'Invalid email or password.')
     else:
         form = login_check()
     return render(request, 'login.html', {'login': form})
@@ -187,31 +225,6 @@ def search_student(request):
 
     return render(request, 'studentsview.html', {'results': results, 'query': query})
 
-def teachersview(request):
-    query = request.GET.get('q')  # Get the search query from the input field
-    teachers = teacherreg.objects.filter(
-        login_id__status='1',
-        login_id__usertype=2
-    )
-
-    if query:
-        teachers = teachers.filter(
-            Q(tname__icontains=query) | Q(tdepartment__icontains=query)
-        )
-
-    return render(request, 'teachersview.html', {'data': teachers})
-
-def search_teacher(request):
-    query = request.GET.get('q', '') 
-    results = teacherreg.objects.all()  
-
-    if query:
-        results = results.filter(
-           Q(tdepartment__icontains=query)|
-           Q(tname__icontains=query)
-        )
-
-    return render(request, 'teachersview.html', {'results': results, 'query': query})
 
 def uploadessay(request,id):
     stud_id=request.session.get('stud_id')   
@@ -780,7 +793,7 @@ def complaint(request):
     
 def complaintview(request):
     stud_id = request.session.get('stud_id')
-    login_id = get_object_or_404(Studentreg, id=stud_id) 
+    login_id = get_object_or_404(Studentreg, login_id=stud_id) 
 
     results =complaints.objects.filter(stud_id=login_id)
     return render(request,'complaintview.html',{'data':results})
@@ -1025,7 +1038,10 @@ def notifications(request):
     return render(request,'notifications.html',{'data':results})
 def notificationt(request):
     te_id = request.session.get('t_id')
-    login_id = get_object_or_404(Studentreg, id=te_id) 
+    if not te_id:
+        return redirect('login')
+    
+    teacher = get_object_or_404(teacherreg, login_id=te_id) 
 
     results =exam.objects.all()
     return render(request,'notificationt.html',{'data':results})
@@ -1367,23 +1383,52 @@ def add_subject_detail(request):
 
     return render(request, 'adddepsub.html', {'form': form})
 def view_subjects_by_dept_and_hod(request):
+    a_id = request.session.get('a_id')
     teacher_id = request.session.get('t_id')
-    if not teacher_id:
+
+    if a_id:
+        subjects = Subjectadd.objects.all()
+        dept = "All Departments"
+    elif teacher_id:
+        hod = teacherreg.objects.filter(login_id=teacher_id).first()
+        if hod:
+            subjects = Subjectadd.objects.filter(hod=hod)
+            dept = hod.tdepartment
+        else:
+            subjects = Subjectadd.objects.none()
+            dept = "Unknown Department"
+    else:
         return redirect('login')
 
-    hod = get_object_or_404(teacherreg, login_id=teacher_id)
-
-    semester = request.GET.get('tsemester')  # Get from URL: ?semester=Sem 1
-    subjects = Subjectadd.objects.filter(hod=hod, subject__dept=hod.tdepartment)
-
+    semester = request.GET.get('tsemester')  # Get from URL: ?tsemester=Sem 1
+    
     if semester:
         subjects = subjects.filter(subject__sem=semester)
 
     return render(request, 'viewsub.html', {
         'subjects': subjects,
-        'dept': hod.tdepartment,
+        'dept': dept,
         'semester': semester
     })
+def edit_department_subject(request, id):
+    subject_add = get_object_or_404(Subjectadd, id=id)
+    if request.method == 'POST':
+        form = SubjectaddForm(request.POST, instance=subject_add)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Subject updated successfully.")
+            return redirect('admindepartment')
+    else:
+        form = SubjectaddForm(instance=subject_add)
+    
+    return render(request, 'edit_department_subject.html', {'form': form, 'subject': subject_add})
+
+def delete_department_subject(request, id):
+    subject_add = get_object_or_404(Subjectadd, id=id)
+    subject_add.delete()
+    messages.success(request, "Subject deleted successfully.")
+    return redirect('admindepartment')
+
 def view_subjects_by_hod(request):
     teacher_id = request.session.get('t_id')
     if not teacher_id:
@@ -1409,18 +1454,25 @@ def view_subjects_by_hod(request):
     })
 
 def admindepartment(request):
+    a_id = request.session.get('a_id')
     teacher_id = request.session.get('t_id')
-    if not teacher_id:
-        return redirect('login')  # User not logged in
 
-    # Get the HOD (teacher) object
-    hod = get_object_or_404(teacherreg, login_id=teacher_id)
+    if a_id:
+        subjects = Subjectadd.objects.all()
+        dept = "All Departments"
+    elif teacher_id:
+        hod = teacherreg.objects.filter(login_id=teacher_id).first()
+        if hod:
+            subjects = Subjectadd.objects.filter(hod=hod)
+            dept = hod.tdepartment
+        else:
+            subjects = Subjectadd.objects.none()
+            dept = "Unknown Department"
+    else:
+        return redirect('login')
 
     # Get semester from request parameters (e.g., ?tsemester=Sem 1)
     semester = request.GET.get('tsemester')
-
-    # Fetch subjects for this HOD
-    subjects = Subjectadd.objects.filter(hod=hod)
 
     # Optional: filter by semester if provided
     if semester:
@@ -1429,7 +1481,7 @@ def admindepartment(request):
     # Pass the data to the template
     context = {
         'subjects': subjects,
-        'dept': hod.tdepartment,
+        'dept': dept,
         'semester': semester,
     }
 

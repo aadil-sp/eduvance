@@ -233,3 +233,11 @@ class EvaluationResult(models.Model):
     details = models.TextField()  
     evaluated_at = models.DateTimeField(auto_now_add=True)
 
+
+class ExpertFaculty(models.Model):
+    name = models.CharField(max_length=100)
+    designation = models.CharField(max_length=100)
+    photo = models.FileField(upload_to='faculties/')
+
+    def __str__(self):
+        return self.name

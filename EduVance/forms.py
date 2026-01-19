@@ -16,6 +16,7 @@ class studentform(forms.ModelForm):
         ('b.a.english', 'B.A. English'),
         ('b.sc.psychology', 'B.Sc.Psychology'),
         ('b.com.taxation', 'B.Com.Taxation'),
+        ('ai_ds', 'Artificial Intelligence and Data Structures'),
 
 
     )
@@ -58,12 +59,9 @@ class loginform(forms.ModelForm):
         }
 
 class login_check(forms.Form):
-        email=forms.EmailField()
-        password=forms.CharField(max_length=10)
-        widgets={
-            'email':forms.EmailInput(attrs={'class':'form-control'}),
-            'password':forms.PasswordInput(attrs={'class':'form-control'}),
-        }
+    email = forms.EmailField(widget=forms.EmailInput(attrs={'class': 'form-control'}))
+    password = forms.CharField(max_length=50, widget=forms.PasswordInput(attrs={'class': 'form-control'}))
+
 class teacherform(forms.ModelForm):
     gender_choices = (
         ('male', 'Male'),
@@ -79,6 +77,7 @@ class teacherform(forms.ModelForm):
         ('b.a.english', 'B.A. English'),
         ('b.sc.psychology', 'B.Sc.Psychology'),
         ('b.com.taxation', 'B.Com.Taxation'),
+        ('ai_ds', 'Artificial Intelligence and Data Structures'),
     )
     tdepartment = forms.ChoiceField(choices=tdept_choices, widget=forms.Select(attrs={'class': 'form-control'}))    
 
@@ -212,6 +211,7 @@ class SubjectForm(forms.ModelForm):
         ('b.a.english', 'B.A. English'),
         ('b.sc.psychology', 'B.Sc.Psychology'),
         ('b.com.taxation', 'B.Com.Taxation'),
+        ('Artificial Intelligence and Data Structures', 'Artificial Intelligence and Data Structures'),
     )
     dept = forms.ChoiceField(choices=dept_choices, widget=forms.Select(attrs={'class': 'form-control'}))
     sem_choices = (
@@ -502,3 +502,12 @@ class SubjectaddForm(forms.ModelForm):
         }
 class QuestionPaperUploadForm(forms.Form):
     question_paper = forms.FileField(label="Upload Question Paper (PDF)")
+class ExpertFacultyForm(forms.ModelForm):
+    class Meta:
+        model = ExpertFaculty
+        fields = ['name', 'designation', 'photo']
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control'}),
+            'designation': forms.TextInput(attrs={'class': 'form-control'}),
+            'photo': forms.FileInput(attrs={'class': 'form-control'}),
+        }

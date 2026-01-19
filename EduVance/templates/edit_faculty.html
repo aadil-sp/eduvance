@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if form.instance.id %}Edit{% else %}Add{% endif %} Expert Faculty - EduVance</title>
+    <link rel="icon" href="{% static 'admin/assets/images/favicon-32x32.png' %}" type="image/png" />
+    <link href="{% static 'admin/assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/assets/css/app.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/assets/css/icons.css' %}" rel="stylesheet">
+</head>
+
+<body class="bg-theme bg-theme2">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0 text-white">{% if form.instance.id %}Edit{% else %}Add{% endif %} Expert Faculty
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label">Name</label>
+                                {{ form.name }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Designation</label>
+                                {{ form.designation }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Photo</label>
+                                {{ form.photo }}
+                                {% if form.instance.photo %}
+                                <div class="mt-2 text-white">
+                                    Current: <img src="{{ form.instance.photo.url }}" style="height: 50px;">
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-light px-5">Save Faculty</button>
+                                <a href="{% url 'manage_faculties' %}" class="btn btn-dark px-5">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
